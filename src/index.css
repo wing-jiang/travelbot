@@ -1,0 +1,611 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ========== 文化济宁 - 文旅客服系统 ========== */
+
+:root {
+  /* 济宁文旅品牌色 */
+  --jn-red: #C8161D;          /* 印章红 */
+  --jn-red-light: #FDEEEE;
+  --jn-red-dark: #A01218;
+  --jn-gold: #C49A4A;         /* 鎏金 */
+  --jn-gold-light: #FAF5EB;
+  --jn-ink: #1A1A1A;          /* 汉墨黑 */
+  --jn-paper: #FAF6EE;        /* 宣纸白 */
+  --jn-paper-warm: #F5F0E5;
+  --jn-border: #E5DDD0;
+  --jn-text: #2C2620;
+  --jn-text-secondary: #6B5F50;
+  --jn-text-light: #9C8F7E;
+  --jn-shadow: rgba(200, 22, 29, 0.08);
+  --jn-shadow-hover: rgba(200, 22, 29, 0.15);
+  --jn-water: #4A7C8C;        /* 运河水蓝 */
+
+  /* TDesign 变量覆盖 */
+  --td-brand-color: var(--jn-red);
+  --td-brand-color-light: var(--jn-red-light);
+  --td-brand-color-hover: var(--jn-red-dark);
+  --td-bg-color-page: var(--jn-paper);
+  --td-bg-color-container: #FFFFFF;
+  --td-text-color-primary: var(--jn-text);
+  --td-text-color-secondary: var(--jn-text-secondary);
+  --td-component-border: var(--jn-border);
+  --td-component-stroke: var(--jn-border);
+  --td-border-level-1-color: var(--jn-border);
+
+  /* 背景图相关 */
+  --bg-overlay: rgba(250, 246, 238, 0.88);
+}
+
+* { box-sizing: border-box; }
+
+html {
+  font-size: 16px;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ========== 全局背景 - 宣纸纹理 + 文旅水墨画背景图 ========== */
+body {
+  background-color: var(--jn-paper);
+  background-image:
+    linear-gradient(180deg, rgba(250, 246, 238, 0.75) 0%, rgba(250, 246, 238, 0.65) 50%, rgba(245, 240, 229, 0.70) 100%),
+    url('/Chinese_traditional_ink_wash_p_2026-07-11T21-45-59.png');
+  background-size: cover;
+  background-position: center top;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  font-family: 'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', -apple-system, sans-serif;
+  color: var(--jn-text);
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+}
+
+/* 内容区域遮罩层（确保文字可读性） */
+#root::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 30%, var(--bg-overlay) 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+#root > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ========== 印章风格 Logo ========== */
+.jn-seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--jn-red);
+  color: white;
+  font-weight: 700;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px var(--jn-shadow);
+}
+
+.jn-seal-lg { width: 56px; height: 56px; font-size: 24px; border-radius: 10px; }
+.jn-seal-md { width: 36px; height: 36px; font-size: 16px; }
+.jn-seal-sm { width: 28px; height: 28px; font-size: 13px; }
+
+/* ========== 卡片 ========== */
+.jn-card {
+  background: #FFFFFF;
+  border: 1px solid var(--jn-border);
+  border-radius: 10px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+  transition: all 0.25s ease;
+}
+
+.jn-card:hover {
+  box-shadow: 0 3px 12px var(--jn-shadow-hover);
+  border-color: var(--jn-gold);
+}
+
+.jn-card-red {
+  background: var(--jn-red-light);
+  border: 1px solid rgba(200, 22, 29, 0.2);
+  border-radius: 10px;
+}
+
+.jn-card-gold {
+  background: var(--jn-gold-light);
+  border: 1px solid rgba(196, 154, 74, 0.25);
+  border-radius: 10px;
+}
+
+/* ========== 按钮 ========== */
+.jn-btn-primary {
+  background: var(--jn-red);
+  color: white;
+  border: 1px solid var(--jn-red);
+  border-radius: 8px;
+  font-weight: 600;
+  padding: 8px 20px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.jn-btn-primary:hover {
+  background: var(--jn-red-dark);
+  box-shadow: 0 2px 8px var(--jn-shadow);
+}
+
+.jn-btn-outline {
+  background: transparent;
+  color: var(--jn-red);
+  border: 1px solid var(--jn-red);
+  border-radius: 8px;
+  font-weight: 600;
+  padding: 8px 20px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.jn-btn-outline:hover {
+  background: var(--jn-red-light);
+}
+
+/* ========== 标签 ========== */
+.jn-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 10px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--jn-red-light);
+  color: var(--jn-red);
+  border: 1px solid rgba(200, 22, 29, 0.15);
+}
+
+.jn-tag-gold {
+  background: var(--jn-gold-light);
+  color: var(--jn-gold);
+  border: 1px solid rgba(196, 154, 74, 0.2);
+}
+
+/* ========== 聊天消息 ========== */
+.jn-message-user {
+  background: var(--jn-red);
+  color: white;
+  border-radius: 14px 14px 4px 14px;
+  padding: 10px 14px;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+.jn-message-assistant {
+  background: #FFFFFF;
+  color: var(--jn-text);
+  border: 1px solid var(--jn-border);
+  border-radius: 14px 14px 14px 4px;
+  padding: 10px 14px;
+  line-height: 1.6;
+  font-size: 14px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+
+/* ========== 侧边栏 ========== */
+.jn-sidebar {
+  background: var(--jn-paper-warm);
+  border-right: 1px solid var(--jn-border);
+}
+
+/* ========== 滚动条 ========== */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--jn-border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--jn-text-light); }
+
+/* 移动端隐藏滚动条但保持滚动功能 */
+@media (max-width: 768px) {
+  ::-webkit-scrollbar { width: 0; display: none; }
+  * { scrollbar-width: none; -ms-overflow-style: none; }
+}
+
+/* ========== TDesign 覆盖 ========== */
+.t-button--variant-outline {
+  border-color: var(--jn-red) !important;
+  color: var(--jn-red) !important;
+  border-radius: 8px !important;
+}
+
+.t-button--variant-base {
+  background-color: var(--jn-red) !important;
+  border-color: var(--jn-red) !important;
+  border-radius: 8px !important;
+}
+
+.t-input, .t-select {
+  border-radius: 8px !important;
+}
+
+/* ========== 动画 ========== */
+@keyframes fadeInUp {
+  0% { transform: translateY(8px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes fadeIn {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes cursor-blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+@keyframes slideInRight {
+  from { transform: translateX(-100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.animate-fade-in-up { animation: fadeInUp 0.3s ease-out; }
+.animate-fade-in { animation: fadeIn 0.4s ease-out; }
+.animate-cursor-blink { animation: cursor-blink 1s step-end infinite; }
+.animate-slide-in-right { animation: slideInRight 0.3s ease-out; }
+.animate-slide-up { animation: slideUp 0.35s ease-out; }
+
+/* ========== 评分 ========== */
+.jn-star {
+  cursor: pointer;
+  transition: all 0.15s ease;
+  font-size: 24px;
+  touch-action: manipulation;
+}
+
+.jn-star:hover { transform: scale(1.2); }
+
+/* ========== 管理后台 ========== */
+.jn-stat-card {
+  border: 1px solid var(--jn-border);
+  border-radius: 10px;
+  padding: 18px;
+  background: #FFFFFF;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+  transition: all 0.2s ease;
+}
+
+.jn-stat-card:hover {
+  box-shadow: 0 3px 10px var(--jn-shadow);
+}
+
+.jn-stat-value {
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--jn-red);
+}
+
+.jn-stat-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--jn-text-secondary);
+  margin-top: 4px;
+}
+
+/* ========== Markdown ========== */
+.chat-markdown h1, .chat-markdown h2, .chat-markdown h3 {
+  font-weight: 700;
+  color: var(--jn-text);
+  margin: 10px 0 6px;
+}
+
+.chat-markdown code {
+  background: var(--jn-paper-warm);
+  border: 1px solid var(--jn-border);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.9em;
+  color: var(--jn-red);
+}
+
+.chat-markdown pre {
+  border: 1px solid var(--jn-border);
+  border-radius: 8px;
+  background: var(--jn-paper-warm);
+  overflow-x: auto;
+  padding: 10px;
+}
+
+.chat-markdown ul, .chat-markdown ol { padding-left: 20px; margin: 6px 0; }
+.chat-markdown a { color: var(--jn-water); text-decoration: none; }
+.chat-markdown a:hover { text-decoration: underline; }
+.chat-markdown strong { color: var(--jn-red); font-weight: 700; }
+.chat-markdown blockquote {
+  border-left: 3px solid var(--jn-gold);
+  padding-left: 10px;
+  margin: 6px 0;
+  color: var(--jn-text-secondary);
+}
+
+/* ========== 语言切换按钮 ========== */
+.lang-switcher {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  background: var(--jn-paper-warm);
+  border: 1px solid var(--jn-border);
+  border-radius: 20px;
+  padding: 3px;
+  overflow: hidden;
+}
+
+.lang-switcher button {
+  padding: 4px 10px;
+  border: none;
+  background: transparent;
+  border-radius: 17px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  color: var(--jn-text-secondary);
+  white-space: nowrap;
+}
+
+.lang-switcher button.active {
+  background: var(--jn-red);
+  color: white;
+  box-shadow: 0 2px 6px var(--jn-shadow);
+}
+
+/* ========== 语音播报按钮 ========== */
+.voice-play-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--jn-border);
+  border-radius: 50%;
+  background: #FFF;
+  color: var(--jn-text-secondary);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  vertical-align: middle;
+  margin-left: 6px;
+}
+
+.voice-play-btn:hover {
+  border-color: var(--jn-gold);
+  color: var(--jn-gold);
+  background: var(--jn-gold-light);
+}
+
+.voice-play-btn.playing {
+  border-color: var(--jn-red);
+  color: var(--jn-red);
+  background: var(--jn-red-light);
+  animation: pulse-mic 1.5s ease-in-out infinite;
+}
+
+/* ======================================== */
+/* ====== 完整移动端响应式适配 ====== */
+/* ======================================== */
+
+/* --- 平板 (≤1024px) --- */
+@media (max-width: 1024px) {
+  body {
+    font-size: 15px;
+  }
+
+  .jn-sidebar {
+    position: fixed !important;
+    left: -280px;
+    top: 0;
+    bottom: 0;
+    z-index: 1000;
+    transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: none;
+  }
+
+  .jn-sidebar.open {
+    left: 0;
+    box-shadow: 4px 0 24px rgba(0, 0, 0, 0.12);
+  }
+
+  /* 侧边栏遮罩 */
+  .sidebar-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.3);
+    z-index: 999;
+  }
+
+  .sidebar-overlay.show {
+    display: block;
+  }
+}
+
+/* --- 手机 (≤768px) --- */
+@media (max-width: 768px) {
+  html {
+    font-size: 15px;
+  }
+
+  body {
+    background-attachment: scroll; /* 移动端禁用fixed避免性能问题 */
+  }
+
+  .jn-hide-mobile { display: none !important; }
+
+  /* Header 高度调整 */
+  header.h-14 {
+    height: 52px !important;
+  }
+
+  /* 统计卡片网格 */
+  .admin-stats-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 10px !important;
+  }
+
+  .jn-stat-value {
+    font-size: 24px;
+  }
+
+  /* 表格横向滚动 */
+  .t-table__body-wrapper,
+  .t-table__header-wrapper {
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* 对话框全宽 */
+  .jn-input-wrapper {
+    border-radius: 12px !important;
+  }
+}
+
+/* --- 小屏手机 (≤480px) --- */
+@media (max-width: 480px) {
+  html {
+    font-size: 14px;
+  }
+
+  .jn-stack-mobile {
+    flex-direction: column !important;
+  }
+
+  /* 欢迎页标题缩小 */
+  .welcome-title {
+    font-size: 22px !important;
+  }
+
+  .welcome-subtitle {
+    font-size: 12px !important;
+  }
+
+  /* 快捷入口改为单列或小卡片 */
+  .quick-actions-grid {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 8px !important;
+  }
+
+  .quick-action-card {
+    padding: 12px !important;
+  }
+
+  .quick-action-icon {
+    font-size: 20px !important;
+  }
+
+  .quick-action-label {
+    font-size: 13px !important;
+  }
+
+  .quick-action-desc {
+    font-size: 10px !important;
+  }
+
+  /* 消息气泡 */
+  .jn-message-user,
+  .jn-message-assistant {
+    padding: 8px 12px !important;
+    font-size: 13px !important;
+    border-radius: 12px !important;
+  }
+
+  /* 管理页面表格 */
+  .admin-stats-grid {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 8px !important;
+  }
+
+  .jn-stat-card {
+    padding: 12px !important;
+  }
+
+  /* 按钮/交互元素最小尺寸（触摸友好） */
+  .t-button {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  /* 底部输入区固定优化 */
+  .input-area-fixed {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    background: var(--jn-paper);
+    border-top: 1px solid var(--jn-border);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+}
+
+/* --- 超小屏 (≤360px) --- */
+@media (max-width: 360px) {
+  .quick-actions-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .welcome-title {
+    font-size: 20px !important;
+  }
+
+  .lang-switcher button {
+    padding: 3px 8px;
+    font-size: 12px;
+  }
+}
+
+/* === 触摸设备优化 === */
+@media (hover: none) and (pointer: coarse) {
+  /* 所有可点击元素增大触摸区域 */
+  button, [role="button"], .clickable {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  /* 取消 hover 效果，改用 active */
+  .jn-card:active {
+    transform: scale(0.98);
+  }
+
+  .jn-btn-primary:active,
+  .jn-btn-outline:active {
+    transform: scale(0.96);
+  }
+
+  /* 输入框字体放大防止iOS缩放 */
+  input, textarea, [contenteditable] {
+    font-size: 16px !important;
+  }
+}
+
+/* === 横屏模式 === */
+@media (max-width: 900px) and (orientation: landscape) {
+  .input-area-fixed {
+    position: relative !important;
+  }
+}
+
+/* === 打印样式 === */
+@media print {
+  .jn-sidebar, .lang-switcher, .voice-play-btn, .jn-input-wrapper {
+    display: none !important;
+  }
+
+  body {
+    background: white !important;
+  }
+}
