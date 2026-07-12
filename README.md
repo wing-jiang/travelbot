@@ -2,6 +2,9 @@
 
 一个基于 CodeBuddy Agent SDK 构建的 Web Agent 应用模板。
 
+<img width="3054" height="1622" alt="image" src="https://github.com/user-attachments/assets/dd2dc0e0-e13a-4dc9-add8-788041f23e6f" />
+网页预览：https://travelbot.up.railway.app/
+
 ## 特性
 
 - 💬 **流式对话** - 实时显示 AI 回复
